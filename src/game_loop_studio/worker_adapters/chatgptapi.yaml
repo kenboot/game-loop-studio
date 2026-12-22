@@ -1,0 +1,35 @@
+id: chatgptapi
+name: ChatGPT API
+vendor: OpenAI
+status: documented
+about: 制作、复核和任务书规划均直连 OpenAI Responses API。制作与复核使用本地 Codex 沙箱执行命令。
+homepage: https://developers.openai.com/api/docs/guides/tools-shell
+install: 制作与复核需要独立 Codex CLI 的本地沙箱，工作台也可安装托管版
+default_tags: [produce, review]
+opt_in: true
+detect:
+  bundled_script: openai_worker.py
+run:
+  args: [--schema, '{schema_file}']
+  prompt: stdin
+  model: [--model, '{model}']
+  models: [gpt-6.2-sol, gpt-6.2-astra, gpt-4.1-mini, gpt-4.1]
+  effort: [--effort, '{effort}']
+  efforts: [low, medium, high, xhigh, max]
+output:
+  format: json
+  verdict: [result]
+  usage:
+    input_tokens: usage.input_tokens
+    output_tokens: usage.output_tokens
+    cached_tokens: usage.input_tokens_details.cached_tokens
+    total_tokens: usage.total_tokens
+accounts:
+  kinds: [api_key]
+  required: true
+  api_key_env: GLS_CHATGPTAPI_KEY
+  system: 在这里添加并绑定 OpenAI API Key，然后测试连接。
+  api_key: 填写 OpenAI 平台签发的 API Key。API 调用使用对应 API 项目的额度和账单。
+errors:
+  auth: ['^OpenAI API HTTP (401|403)\b', '^请给 ChatGPT API 工人绑定 OpenAI API Key']
+  quota: ['^OpenAI API HTTP 429\b']

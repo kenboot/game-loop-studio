@@ -1,0 +1,56 @@
+name: 报告问题
+description: 描述复现步骤，使用演练或虚构的最小样例
+title: "[问题] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        先查看[安装指南](https://github.com/kenboot/game-loop-studio/blob/main/docs/install.md)和[常见问题](https://github.com/kenboot/game-loop-studio/blob/main/src/game_loop_studio/guide/12-troubleshooting.md)。
+        公开内容请脱敏，尤其不要上传完整日志、数据库、账号、原稿或密钥。安全问题请看 [SECURITY.md](https://github.com/kenboot/game-loop-studio/blob/main/SECURITY.md)。
+  - type: dropdown
+    id: install
+    attributes:
+      label: 使用方式
+      options:
+        - Windows 安装程序
+        - 下载源码 ZIP
+        - Git 克隆或自行打包
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 工作台版本、Windows 版本和架构
+      placeholder: 例如 0.2.0，Windows 11 x64，源码版另附 Python 版本
+    validations:
+      required: true
+  - type: dropdown
+    id: doctor
+    attributes:
+      label: 环境自检结果
+      description: 安装目录双击 Check-Installation.cmd，源码目录运行 start.cmd --doctor
+      options:
+        - 显示 3/3 和自检通过
+        - 自检报告错误
+        - 自检无法启动
+        - 尚未测试
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 最少需要哪几步能复现
+      description: 尽量使用本地演练或模板示例。若涉及工人，只列工具名称和版本
+      placeholder: |
+        1. 打开……
+        2. 选择……
+        3. 点击……
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 预期结果与实际结果
+      description: 如有报错只贴脱敏后的关键几行，隐去账号、路径、需求、原稿和凭证
+    validations:
+      required: true

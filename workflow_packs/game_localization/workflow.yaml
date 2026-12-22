@@ -1,0 +1,34 @@
+schema_version: 1
+id: game_localization
+name: 游戏文本本地化
+template: true
+description: 按场景交付译文与术语说明，检查漏译条目、意外键名、命名占位符和字数限制。
+planning: {prompt_file: prompts/plan.md}
+capabilities: {produce: 翻译与术语统一, verify: 译文完整性检查, review: 场景语言复核}
+stages:
+  - id: produce
+    name: 翻译与术语统一
+    kind: agent
+    required_capabilities: [produce]
+    prompt_file: prompts/produce.md
+    transitions: {PASS: check, NEED_HUMAN: __HUMAN__}
+  - id: check
+    name: 译文完整性检查
+    kind: script
+    required_capabilities: [verify]
+    script: scripts/check.py
+    transitions: {PASS: review, REWORK: produce, NEED_HUMAN: __HUMAN__}
+  - id: review
+    name: 场景语言复核
+    kind: agent
+    required_capabilities: [review]
+    prompt_file: prompts/review.md
+    transitions: {PASS: signoff, REWORK: produce, NEED_HUMAN: __HUMAN__}
+  - id: signoff
+    name: 本地化签收
+    kind: human_gate
+    question: 请对照原文和场景说明抽查按钮、提示与变量替换，确认术语、语气与长度。打回时注明文本键。
+    transitions: {PASS: done, REWORK: produce}
+  - id: done
+    name: 已完成
+    kind: terminal

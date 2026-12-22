@@ -1,0 +1,19 @@
+{
+  "max_human_stops": 0,
+  "first_pass_min": 0.7,
+  "max_runs_per_item": 6,
+  "items": {
+    "BELL": {
+      "reworked": true
+    },
+    "ROPE": {
+      "reworked": false
+    },
+    "GULL": {
+      "reworked": false
+    },
+    "PLANK": {
+      "reworked": false
+    }
+  }
+}

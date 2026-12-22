@@ -1,0 +1,14 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "verdict": {"type": "string", "enum": ["PASS", "REWORK", "NEED_HUMAN", "BLOCKED"]},
+    "summary": {"type": "string"},
+    "feedback": {"type": "string"},
+    "review_disposition": {"type": "string", "enum": ["standard", "external_evidence"]},
+    "attachments": {"type": "array", "items": {"type": "string"}},
+    "metrics": {"type": "object", "additionalProperties": false, "properties": {}},
+    "notes_for_context": {"type": "string"}
+  },
+  "required": ["verdict","summary","feedback","review_disposition","attachments","metrics","notes_for_context"]
+}

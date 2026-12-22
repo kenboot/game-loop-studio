@@ -1,0 +1,79 @@
+# 音频工作流：声音设计单 → 素材制作 → 技术规格校验（零额度）→ 听感审查 → 试听签收。
+# 类型化模板：参考文件交进项目库（inputs），每项的规格按 fields 填齐才能开工，交付按 deliverables 写进库内交付目录。
+# 规格写在工作项 metadata.audio；没写的从工作室档案（audio.*）或默认值取。
+schema_version: 1
+id: audio_production
+name: 音频制作
+template: true
+customer_template: true
+description: 音效与音乐：设计单、制作、采样率/时长/峰值/响度/循环点校验、听感审查与试听签收
+planning: {prompt_file: prompts/plan.md}
+capabilities: {produce: 声音设计与制作, review: 听感与规格审查, verify: 音频技术校验}
+defaults: {timeout_sec: 1800, rework_cap: 3}
+inputs:
+  - {id: reference, label: 参考音频, kinds: [.wav, .mp3, .ogg, .flac], many: true}
+  - {id: docs, label: 需求附件, kinds: [.md, .txt, .pdf, .docx, .png, .jpg], many: true}
+fields:
+  - {id: audio.channels, label: 声道, type: choice, choices: [1, 2], required: true}
+  - {id: audio.min_sec, label: 最短时长（秒）, type: number, required: true}
+  - {id: audio.max_sec, label: 最长时长（秒）, type: number, required: true}
+  - {id: audio.loop, label: 无缝循环, type: boolean, default: false}
+  - {id: audio.sample_rate, label: 采样率, type: integer, profile: audio.sample_rate, default: 48000}
+  - {id: audio.peak_max_db, label: 峰值上限（dBFS）, type: number, profile: audio.peak_max_db, default: -1.0}
+  - {id: audio.name_pattern, label: 文件命名规则, type: text, profile: audio.name_pattern}
+  - {id: audio.rms_range_db, label: RMS 范围（dBFS）, type: list}
+  - {id: audio.variants, label: 变体数, type: integer}
+deliverables:
+  - {id: audio, label: 音频文件, pattern: "*.wav", required: true}
+  - {id: notes, label: 制作说明, pattern: production_notes.md, required: false}
+# 每件的验收标准必须覆盖这三类；规格一类按字段生成，与技术校验用的是同一组数字。
+acceptance:
+  - {id: spec, label: 规格, template: "时长 {audio.min_sec}–{audio.max_sec} 秒，{audio.channels} 声道，{audio.sample_rate} Hz，峰值不超过 {audio.peak_max_db} dBFS，无缝循环：{audio.loop}"}
+  - {id: quality, label: 听感, hint: 无削波、无爆音、无明显底噪，起音和尾音干净, template: "无削波、无爆音、无明显底噪，起音和尾音干净，没有被截断"}
+  - {id: intent, label: 与需求一致, hint: 音色、材质、情绪与需求描述（和参考音频）一致，写出这一件具体要听到什么}
+# 整批每一件都过了技术校验后比一次：响度、峰值、时长明显离群的那几件自动返修（每件最多一次）。
+consistency:
+  after: audio_check
+  min_items: 4
+  spread: 3.0
+  metrics:
+    rms_db: {label: 平均响度, unit: " dBFS", gap: 4.0}
+    peak_db: {label: 峰值, unit: " dBFS", gap: 4.0}
+stages:
+  - id: sound_brief
+    name: 声音设计单
+    kind: agent
+    required_capabilities: [produce]
+    prompt_file: prompts/sound_brief.md
+    transitions: {PASS: asset_produce, NEED_HUMAN: __HUMAN__}
+  - id: asset_produce
+    name: 素材制作
+    kind: agent
+    required_capabilities: [produce]
+    prompt_file: prompts/asset_produce.md
+    unattended_tools: true
+    rework_prompt: 这是音频返修。只处理技术校验或审查列出的问题，保留已认可的音色与结构；重新导出全部受影响文件。
+    transitions: {PASS: audio_check}
+  - id: audio_check
+    name: 技术规格校验
+    kind: script
+    required_capabilities: [verify]
+    script: scripts/audio_check.py
+    max_reworks: 5
+    transitions: {PASS: mix_review, REWORK: asset_produce}
+  - id: mix_review
+    name: 听感与设计单对照
+    kind: agent
+    required_capabilities: [review]
+    prompt_file: prompts/mix_review.md
+    max_reworks: 3
+    transitions: {PASS: listen_signoff, REWORK: asset_produce, NEED_HUMAN: __HUMAN__}
+  - id: listen_signoff
+    name: 试听签收
+    files_question: 请打开交付的 WAV 试听，确认音色、音量和循环接缝。打回请注明文件名和时间点。
+    kind: human_gate
+    question: 请打开交付的 WAV 试听，确认音色、音量和循环接缝。打回请注明文件名和时间点。
+    transitions: {PASS: done, REWORK: asset_produce}
+  - id: done
+    name: 已完成
+    kind: terminal

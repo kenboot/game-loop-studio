@@ -1,0 +1,41 @@
+# 设计稿路径写在 metadata.design（图片或导出目录），目标引擎与界面目录写在 metadata.integration。
+schema_version: 1
+id: ui_art_landing
+name: 美术界面落地
+template: true
+description: 设计稿到可用界面：切图规范、资源导出、规格校验与文件签收
+planning: {prompt_file: prompts/plan.md}
+capabilities: {produce: 切图与界面实现, review: 还原度与交互审查, verify: 资源规格校验}
+defaults: {timeout_sec: 1800, rework_cap: 3}
+stages:
+  - id: spec_breakdown
+    name: 设计稿拆解与切图规范
+    kind: agent
+    required_capabilities: [produce]
+    prompt_file: prompts/spec_breakdown.md
+    transitions: {PASS: asset_export, NEED_HUMAN: __HUMAN__}
+  - id: asset_export
+    name: 切图导出
+    kind: agent
+    required_capabilities: [produce]
+    prompt_file: prompts/asset_export.md
+    unattended_tools: true
+    rework_prompt: 这是切图返修。只修正校验或审查指出的资源，其余文件保持不变；重新导出后更新 manifest。
+    transitions: {PASS: asset_check}
+  - id: asset_check
+    name: 资源规格校验
+    kind: script
+    required_capabilities: [verify]
+    script: scripts/png_check.py
+    max_reworks: 5
+    transitions: {PASS: art_signoff, REWORK: asset_export}
+  - id: art_signoff
+    name: 主美签收
+    files_question: 请打开切图、规格表和资源校验报告，对照设计稿核对状态、尺寸与透明边缘。打回时注明资源名。
+    files_rework: asset_export
+    kind: human_gate
+    question: 请打开切图、规格表和资源校验报告，对照设计稿核对状态、尺寸与透明边缘。打回时注明资源名。
+    transitions: {PASS: done, REWORK: asset_export}
+  - id: done
+    name: 已完成
+    kind: terminal

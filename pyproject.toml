@@ -1,0 +1,129 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "game-loop-studio"
+version = "0.2.0"
+description = "游戏开发工作流的原生桌面编排工作台"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md", "licenses/*.txt"]
+requires-python = ">=3.12,<3.15"
+classifiers = [
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Natural Language :: Chinese (Simplified)",
+]
+dependencies = ["PyYAML>=6,<7", "PySide6-Essentials>=6.10,<7", "psutil>=6,<8", "openpyxl>=3.1.5,<4"]
+
+[project.urls]
+Homepage = "https://github.com/kenboot/game-loop-studio"
+Issues = "https://github.com/kenboot/game-loop-studio/issues"
+
+[project.scripts]
+game-loop-studio = "game_loop_studio.__main__:main"
+
+[tool.setuptools]
+include-package-data = false
+packages = ["game_loop_studio", "workflow_packs"]
+package-dir = {game_loop_studio = "src/game_loop_studio", workflow_packs = "workflow_packs"}
+
+[tool.setuptools.package-data]
+game_loop_studio = ["schema.sql", "verdict.schema.json", "install_files.cs", "guide/*.md", "worker_adapters/*.yaml", "flow_parts/*.py"]
+# Both the wheel and the Windows installer use this list. Keep local packs private.
+workflow_packs = [
+    # audio_production
+    "audio_production/certification/expected.json",
+    "audio_production/certification/replies.json",
+    "audio_production/certification/sample.json",
+    "audio_production/example_brief.json",
+    "audio_production/prompts/asset_produce.md",
+    "audio_production/prompts/integrate.md",
+    "audio_production/prompts/mix_review.md",
+    "audio_production/prompts/plan.md",
+    "audio_production/prompts/sound_brief.md",
+    "audio_production/scripts/audio_check.py",
+    "audio_production/workflow.yaml",
+    # game_localization
+    "game_localization/example_brief.json",
+    "game_localization/prompts/plan.md",
+    "game_localization/prompts/produce.md",
+    "game_localization/prompts/review.md",
+    "game_localization/scripts/check.py",
+    "game_localization/workflow.yaml",
+    # interaction_polish
+    "interaction_polish/example_brief.json",
+    "interaction_polish/prompts/design.md",
+    "interaction_polish/prompts/design_review.md",
+    "interaction_polish/prompts/implement.md",
+    "interaction_polish/prompts/plan.md",
+    "interaction_polish/prompts/ux_review.md",
+    "interaction_polish/prompts/walkthrough.md",
+    "interaction_polish/scripts/run_tests.py",
+    "interaction_polish/workflow.yaml",
+    # level_layout
+    "level_layout/example_brief.json",
+    "level_layout/prompts/plan.md",
+    "level_layout/prompts/produce.md",
+    "level_layout/prompts/review.md",
+    "level_layout/scripts/check.py",
+    "level_layout/workflow.yaml",
+    # local_demo
+    "local_demo/scripts/demo.py",
+    "local_demo/workflow.yaml",
+    # novel_writing
+    "novel_writing/example_brief.json",
+    "novel_writing/prompts/chapter.md",
+    "novel_writing/prompts/foundation.md",
+    "novel_writing/prompts/foundation_review.md",
+    "novel_writing/prompts/multi_review.md",
+    "novel_writing/prompts/plan.md",
+    "novel_writing/prompts/polish_prose.md",
+    "novel_writing/prompts/polish_rhythm.md",
+    "novel_writing/prompts/polish_voice.md",
+    "novel_writing/prompts/pov_review.md",
+    "novel_writing/scripts/manuscript_check.py",
+    "novel_writing/workflow.yaml",
+    # numeric_tuning
+    "numeric_tuning/example_brief.json",
+    "numeric_tuning/prompts/experience_review.md",
+    "numeric_tuning/prompts/experience_target.md",
+    "numeric_tuning/prompts/implement_tables.md",
+    "numeric_tuning/prompts/model_tables.md",
+    "numeric_tuning/prompts/plan.md",
+    "numeric_tuning/scripts/simulate.py",
+    "numeric_tuning/workflow.yaml",
+    # quest_dialogue
+    "quest_dialogue/example_brief.json",
+    "quest_dialogue/prompts/plan.md",
+    "quest_dialogue/prompts/produce.md",
+    "quest_dialogue/prompts/review.md",
+    "quest_dialogue/scripts/check.py",
+    "quest_dialogue/workflow.yaml",
+    # ui_art_landing
+    "ui_art_landing/example_brief.json",
+    "ui_art_landing/prompts/asset_export.md",
+    "ui_art_landing/prompts/fidelity_review.md",
+    "ui_art_landing/prompts/plan.md",
+    "ui_art_landing/prompts/spec_breakdown.md",
+    "ui_art_landing/prompts/states_review.md",
+    "ui_art_landing/prompts/ui_build.md",
+    "ui_art_landing/scripts/png_check.py",
+    "ui_art_landing/workflow.yaml",
+    # ui_slicing
+    "ui_slicing/certification/expected.json",
+    "ui_slicing/certification/inputs/mockup.png",
+    "ui_slicing/certification/replies.json",
+    "ui_slicing/certification/sample.json",
+    "ui_slicing/example_brief.json",
+    "ui_slicing/prompts/integrate.md",
+    "ui_slicing/prompts/plan.md",
+    "ui_slicing/prompts/slice_plan.md",
+    "ui_slicing/prompts/slice_produce.md",
+    "ui_slicing/prompts/slice_review.md",
+    "ui_slicing/scripts/slice_check.py",
+    "ui_slicing/workflow.yaml",
+]

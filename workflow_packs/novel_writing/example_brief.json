@@ -1,0 +1,29 @@
+{
+  "brief_version": 1,
+  "title": "示例 · 失物图书馆第一卷开篇",
+  "goal": "确定世界观与人物后，用主角的有限视角写出开篇三章",
+  "source": "模板示例",
+  "tasks": [
+    {"id": "WORLD", "title": "世界观", "metadata": {"track": "foundation", "aspect": "世界观"},
+     "instruction": "一座会收藏遗失记忆的图书馆。确定时代、地理、核心矛盾与三到五条世界规则。",
+     "acceptance": ["每条规则写明代价与边界", "核心矛盾能支撑至少三卷冲突"]},
+    {"id": "SETTING", "title": "势力与制度设定", "depends_on": ["WORLD"], "metadata": {"track": "foundation", "aspect": "设定"},
+     "instruction": "馆员、寻物人、旧书商三方的诉求、资源与互相牵制方式。",
+     "acceptance": ["三方各有一个对另外两方的筹码"]},
+    {"id": "TIMELINE", "title": "时间轴", "depends_on": ["SETTING"], "metadata": {"track": "foundation", "aspect": "时间轴"},
+     "acceptance": ["列出前史关键事件及知情者", "第一卷时间跨度不超过一个学期"]},
+    {"id": "CAST", "title": "人物", "depends_on": ["SETTING"], "metadata": {"track": "foundation", "aspect": "人物"},
+     "instruction": "主角：图书馆的新任编目员。另需两名主要配角与一名对手。",
+     "acceptance": ["每个主要人物写出欲望、恐惧、秘密与说话习惯"]},
+    {"id": "VOL1", "title": "第一卷开篇", "depends_on": ["WORLD", "SETTING", "TIMELINE", "CAST"],
+     "metadata": {"pov": "编目员", "target_words": 4000},
+     "subtasks": [
+       {"id": "CH01", "title": "第一章 · 闭馆后", "instruction": "主角在空书架上发现一册明天才会入库的日记。",
+        "acceptance": ["主角发现了日期异常，但不知道日记属于谁"]},
+       {"id": "CH02", "title": "第二章 · 借阅卡", "instruction": "主角试图上报，记录却被人改过。",
+        "acceptance": ["读者能看出记录被改，主角还不知道是谁改的", "保持编目员的有限视角，不出现他不知道的信息"]},
+       {"id": "CH03", "title": "第三章 · 开馆前", "instruction": "主角决定私下调查，与旧书商第一次接触。",
+        "acceptance": ["主角做出私下调查的决定，并有明确理由", "与旧书商的接触留下一个未解的筹码"]}
+     ]}
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "brief_version": 1,
+  "title": "示例 · 主菜单与通用按钮",
+  "goal": "把主菜单设计稿切成可直接接入引擎的 PNG，按钮底板支持九宫格拉伸",
+  "source": "模板示例",
+  "tasks": [
+    {
+      "id": "UI-BUTTON",
+      "title": "通用按钮底板",
+      "instruction": "设计稿「通用控件」画板的主按钮：常态、按下、禁用三态，需要九宫格拉伸。",
+      "metadata": {
+        "ui": {
+          "slices": 3
+        }
+      },
+      "acceptance": [
+        "三态尺寸一致、对齐，按下态略暗",
+        "拉伸到 3 倍宽时圆角不变形"
+      ]
+    },
+    {
+      "id": "UI-MAIN",
+      "title": "主菜单",
+      "depends_on": [
+        "UI-BUTTON"
+      ],
+      "instruction": "设计稿「主菜单」画板：背景面板、标题徽章、四个入口图标。",
+      "metadata": {
+        "ui": {
+          "slices": 6
+        }
+      },
+      "acceptance": [
+        "面板边框可九宫格拉伸，徽章与图标保持原比例",
+        "图标描边和阴影完整，没有被裁掉"
+      ]
+    }
+  ],
+  "inputs": {
+    "mockup": [
+      "certification/inputs/mockup.png"
+    ]
+  }
+}

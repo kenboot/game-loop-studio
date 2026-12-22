@@ -1,0 +1,27 @@
+# OpenCode — 按官方文档编写；没有在本机安装验证。首次使用请「测试连接」。
+id: opencode
+name: OpenCode
+vendor: SST（开源）
+status: documented
+about: 开源智能体命令行，可接 Anthropic、OpenAI、Google、DeepSeek、本地模型等多家服务；模型写成「服务商/模型」。
+homepage: https://opencode.ai
+install: 在终端运行 npm install -g opencode-ai，再运行 opencode auth login 选择服务商并登录
+default_tags: [produce, review]
+detect:
+  commands: [opencode]
+run:
+  args: [run, '{prompt_ref}']
+  prompt: file
+  model: [--model, '{model}']
+output:
+  format: text
+accounts:
+  login: [auth, login]
+  login_steps:
+    - 在窗口里选择服务商，按提示登录或粘贴该服务商的 API Key
+    - 完成后关闭这个窗口，回到工作台点「测试连接」
+  system: 使用 opencode 自己保存的服务商登录（opencode auth login）。
+  oauth: 打开 opencode auth login，按提示选择服务商并登录；登录信息由 opencode 保存在本机。
+errors:
+  quota: ['429', 'rate limit', 'quota']
+  auth: ['401', 'unauthorized', 'not authenticated', 'No provider']

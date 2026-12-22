@@ -1,0 +1,66 @@
+{
+  "title": "认证样例 · 港口音效",
+  "requirement": "港口场景要四个短音效：铜铃、缆绳、海鸥、踩木板，单声道，0.5 到 2 秒。",
+  "tasks": [
+    {
+      "id": "BELL",
+      "title": "码头铜铃",
+      "instruction": "船靠岸时码头铜铃敲两下，明亮、短促。",
+      "metadata": {
+        "audio": {
+          "channels": 1,
+          "min_sec": 0.5,
+          "max_sec": 2.0
+        }
+      },
+      "acceptance": [
+        "两下清脆的黄铜铃声，第二下略轻"
+      ]
+    },
+    {
+      "id": "ROPE",
+      "title": "缆绳摩擦",
+      "instruction": "缆绳在木桩上拉紧时的摩擦声。",
+      "metadata": {
+        "audio": {
+          "channels": 1,
+          "min_sec": 0.5,
+          "max_sec": 2.0
+        }
+      },
+      "acceptance": [
+        "粗麻绳与木头摩擦的质感，没有金属声"
+      ]
+    },
+    {
+      "id": "GULL",
+      "title": "海鸥叫",
+      "instruction": "远处一只海鸥叫两声。",
+      "metadata": {
+        "audio": {
+          "channels": 1,
+          "min_sec": 0.5,
+          "max_sec": 2.0
+        }
+      },
+      "acceptance": [
+        "远处的距离感，两声之间有停顿"
+      ]
+    },
+    {
+      "id": "PLANK",
+      "title": "踩木板",
+      "instruction": "角色踩在湿木栈道上的一步。",
+      "metadata": {
+        "audio": {
+          "channels": 1,
+          "min_sec": 0.5,
+          "max_sec": 2.0
+        }
+      },
+      "acceptance": [
+        "湿木板的闷响，带一点水声"
+      ]
+    }
+  ]
+}

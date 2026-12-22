@@ -1,0 +1,21 @@
+{
+  "brief_version": 1,
+  "title": "示例 · 港口 UI 与环境音",
+  "goal": "为港口界面做一套统一风格的 UI 音效，并制作港口环境循环",
+  "source": "模板示例",
+  "tasks": [
+    {"id": "UI-BASE", "title": "UI 风格基准音", "instruction": "确认按钮音，定下整套 UI 音的材质与音高范围：木质、轻、略带铃音。",
+     "metadata": {"audio": {"sample_rate": 48000, "channels": 1, "min_sec": 0.05, "max_sec": 0.6, "rms_range_db": [-30, -14], "name_pattern": "ui_[a-z_]+(_\\d{2})?\\.wav"}},
+     "acceptance": ["与港口木质美术风格一致", "连续快速点击不刺耳"]},
+    {"id": "UI-SET", "title": "UI 音效集", "depends_on": ["UI-BASE"], "parallel": true,
+     "metadata": {"audio": {"sample_rate": 48000, "channels": 1, "min_sec": 0.05, "max_sec": 1.0, "variants": 2, "name_pattern": "ui_[a-z_]+(_\\d{2})?\\.wav"}},
+     "subtasks": [
+       {"id": "UI-OPEN", "title": "面板打开", "acceptance": ["与风格基准音同一材质，起音轻", "两个变体听感一致但不完全相同"]},
+       {"id": "UI-CLOSE", "title": "面板关闭", "acceptance": ["与面板打开成对，音高略低、收尾更短", "与风格基准音同一材质"]},
+       {"id": "UI-ERROR", "title": "操作无效提示", "acceptance": ["与确认音明显区分但不惊吓"]}
+     ]},
+    {"id": "AMB-HARBOR", "title": "港口环境循环", "instruction": "海浪、缆绳、远处海鸥，白天，可无缝循环。",
+     "metadata": {"audio": {"sample_rate": 48000, "channels": 2, "min_sec": 20, "max_sec": 90, "loop": true, "rms_range_db": [-32, -18]}},
+     "acceptance": ["海浪、缆绳、远处海鸥都能听辨", "循环三轮无接缝、无明显重复点", "白天氛围，无雷雨或夜间元素"]}
+  ]
+}

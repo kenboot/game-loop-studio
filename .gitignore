@@ -1,0 +1,64 @@
+# Virtual environments and generated packages
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+*.whl
+*.exe
+*.dll
+*.pyd
+*.zip
+*.7z
+
+# Local runs, projects, accounts and credentials
+data/
+.test-runs/
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.log
+*.bak
+*.tmp
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+*.p12
+auth.json
+credentials.json
+secrets.json
+
+# Only the public examples are tracked by default.
+# New workflow packs need explicit review before they are added.
+/workflow_packs/*
+!/workflow_packs/__init__.py
+!/workflow_packs/local_demo/
+!/workflow_packs/audio_production/
+!/workflow_packs/game_localization/
+!/workflow_packs/interaction_polish/
+!/workflow_packs/level_layout/
+!/workflow_packs/novel_writing/
+!/workflow_packs/numeric_tuning/
+!/workflow_packs/quest_dialogue/
+!/workflow_packs/ui_art_landing/
+!/workflow_packs/ui_slicing/
+
+# Editors, tests and operating system
+.vscode/
+.idea/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+Thumbs.db
+Desktop.ini
+.DS_Store

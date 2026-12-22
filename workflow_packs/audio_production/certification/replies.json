@@ -1,0 +1,151 @@
+{
+  "BELL": {
+    "sound_brief": [
+      {
+        "verdict": "PASS",
+        "summary": "设计单完成",
+        "files": {
+          "sound_brief.md": {
+            "text": "# BELL 设计单\n"
+          }
+        }
+      }
+    ],
+    "asset_produce": [
+      {
+        "verdict": "PASS",
+        "summary": "导出 bell.wav",
+        "files": {
+          "bell.wav": {
+            "wav": {
+              "seconds": 1.0,
+              "amplitude": 1.0,
+              "freq": 880
+            }
+          }
+        }
+      },
+      {
+        "verdict": "PASS",
+        "summary": "降低电平后重新导出",
+        "files": {
+          "bell.wav": {
+            "wav": {
+              "seconds": 1.0,
+              "amplitude": 0.12,
+              "freq": 880
+            }
+          }
+        }
+      }
+    ],
+    "mix_review": [
+      {
+        "verdict": "PASS",
+        "summary": "与设计单一致"
+      }
+    ]
+  },
+  "ROPE": {
+    "sound_brief": [
+      {
+        "verdict": "PASS",
+        "summary": "设计单完成",
+        "files": {
+          "sound_brief.md": {
+            "text": "# ROPE 设计单\n"
+          }
+        }
+      }
+    ],
+    "asset_produce": [
+      {
+        "verdict": "PASS",
+        "summary": "导出 rope.wav",
+        "files": {
+          "rope.wav": {
+            "wav": {
+              "seconds": 1.0,
+              "amplitude": 0.11,
+              "freq": 220
+            }
+          }
+        }
+      }
+    ],
+    "mix_review": [
+      {
+        "verdict": "PASS",
+        "summary": "与设计单一致"
+      }
+    ]
+  },
+  "GULL": {
+    "sound_brief": [
+      {
+        "verdict": "PASS",
+        "summary": "设计单完成",
+        "files": {
+          "sound_brief.md": {
+            "text": "# GULL 设计单\n"
+          }
+        }
+      }
+    ],
+    "asset_produce": [
+      {
+        "verdict": "PASS",
+        "summary": "导出 gull.wav",
+        "files": {
+          "gull.wav": {
+            "wav": {
+              "seconds": 1.0,
+              "amplitude": 0.13,
+              "freq": 1320
+            }
+          }
+        }
+      }
+    ],
+    "mix_review": [
+      {
+        "verdict": "PASS",
+        "summary": "与设计单一致"
+      }
+    ]
+  },
+  "PLANK": {
+    "sound_brief": [
+      {
+        "verdict": "PASS",
+        "summary": "设计单完成",
+        "files": {
+          "sound_brief.md": {
+            "text": "# PLANK 设计单\n"
+          }
+        }
+      }
+    ],
+    "asset_produce": [
+      {
+        "verdict": "PASS",
+        "summary": "导出 plank.wav",
+        "files": {
+          "plank.wav": {
+            "wav": {
+              "seconds": 1.0,
+              "amplitude": 0.12,
+              "freq": 110
+            }
+          }
+        }
+      }
+    ],
+    "mix_review": [
+      {
+        "verdict": "PASS",
+        "summary": "与设计单一致"
+      }
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "brief_version": 1,
+  "title": "示例 · 背包提示 · 英语与商店购买确认 · 英语",
+  "goal": "按场景交付译文与术语说明，检查漏译条目、意外键名、命名占位符和字数限制。",
+  "source": "模板示例",
+  "tasks": [
+    {
+      "id": "BAG-EN",
+      "title": "背包提示 · 英语",
+      "instruction": "玩家拾取物品时显示，沿用简洁的界面语气。",
+      "metadata": {
+        "target_locale": "en",
+        "source_strings": {
+          "bag.full": "背包已满",
+          "bag.added": "获得 {item} ×{count}"
+        },
+        "max_chars": {
+          "bag.full": 16
+        }
+      },
+      "acceptance": [
+        "满包提示短而清楚",
+        "数量与物品名均可替换"
+      ]
+    },
+    {
+      "id": "SHOP-EN",
+      "title": "商店购买确认 · 英语",
+      "depends_on": [
+        "BAG-EN"
+      ],
+      "instruction": "沿用背包中的物品术语。分别提示购买价格和余额不足。",
+      "metadata": {
+        "target_locale": "en",
+        "source_strings": {
+          "shop.buy": "花费 {price} 金币购买 {item}？",
+          "shop.short": "还差 {count} 金币"
+        }
+      },
+      "acceptance": [
+        "购买前可以读清价格与物品名"
+      ]
+    }
+  ]
+}

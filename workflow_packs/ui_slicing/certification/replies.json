@@ -1,0 +1,235 @@
+{
+  "BTN": {
+    "slice_plan": [
+      {
+        "verdict": "PASS",
+        "summary": "切图清单完成",
+        "files": {
+          "slice_plan.md": {
+            "text": "# BTN 切图清单\n"
+          }
+        }
+      }
+    ],
+    "slice_produce": [
+      {
+        "verdict": "PASS",
+        "summary": "导出三态",
+        "files": {
+          "btn_main_normal.png": {
+            "png": {
+              "width": 96,
+              "height": 48,
+              "alpha": true
+            }
+          },
+          "btn_main_pressed.png": {
+            "png": {
+              "width": 96,
+              "height": 48,
+              "alpha": true
+            }
+          },
+          "btn_main_disabled.png": {
+            "png": {
+              "width": 96,
+              "height": 48,
+              "alpha": true
+            }
+          },
+          "slices.json": {
+            "json": [
+              {
+                "name": "btn_main_normal",
+                "file": "btn_main_normal.png",
+                "width": 96,
+                "height": 48,
+                "nine_slice": [
+                  16,
+                  16,
+                  16,
+                  16
+                ]
+              },
+              {
+                "name": "btn_main_pressed",
+                "file": "btn_main_pressed.png",
+                "width": 96,
+                "height": 48,
+                "nine_slice": [
+                  16,
+                  16,
+                  16,
+                  16
+                ]
+              },
+              {
+                "name": "btn_main_disabled",
+                "file": "btn_main_disabled.png",
+                "width": 96,
+                "height": 48,
+                "nine_slice": [
+                  16,
+                  16,
+                  16,
+                  16
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "slice_review": [
+      {
+        "verdict": "PASS",
+        "summary": "与设计稿一致"
+      }
+    ]
+  },
+  "ICONS": {
+    "slice_plan": [
+      {
+        "verdict": "PASS",
+        "summary": "切图清单完成",
+        "files": {
+          "slice_plan.md": {
+            "text": "# ICONS 切图清单\n"
+          }
+        }
+      }
+    ],
+    "slice_produce": [
+      {
+        "verdict": "PASS",
+        "summary": "导出图标",
+        "files": {
+          "icon_play.png": {
+            "png": {
+              "width": 64,
+              "height": 64,
+              "alpha": true
+            }
+          },
+          "icon_bag.png": {
+            "png": {
+              "width": 64,
+              "height": 64,
+              "alpha": true
+            }
+          },
+          "icon_map.png": {
+            "png": {
+              "width": 65,
+              "height": 64,
+              "alpha": true
+            }
+          },
+          "icon_settings.png": {
+            "png": {
+              "width": 64,
+              "height": 64,
+              "alpha": true
+            }
+          },
+          "slices.json": {
+            "json": [
+              {
+                "name": "icon_play",
+                "file": "icon_play.png",
+                "width": 64,
+                "height": 64
+              },
+              {
+                "name": "icon_bag",
+                "file": "icon_bag.png",
+                "width": 64,
+                "height": 64
+              },
+              {
+                "name": "icon_map",
+                "file": "icon_map.png",
+                "width": 65,
+                "height": 64
+              },
+              {
+                "name": "icon_settings",
+                "file": "icon_settings.png",
+                "width": 64,
+                "height": 64
+              }
+            ]
+          }
+        }
+      },
+      {
+        "verdict": "PASS",
+        "summary": "修正 icon_map 尺寸",
+        "files": {
+          "icon_play.png": {
+            "png": {
+              "width": 64,
+              "height": 64,
+              "alpha": true
+            }
+          },
+          "icon_bag.png": {
+            "png": {
+              "width": 64,
+              "height": 64,
+              "alpha": true
+            }
+          },
+          "icon_map.png": {
+            "png": {
+              "width": 64,
+              "height": 64,
+              "alpha": true
+            }
+          },
+          "icon_settings.png": {
+            "png": {
+              "width": 64,
+              "height": 64,
+              "alpha": true
+            }
+          },
+          "slices.json": {
+            "json": [
+              {
+                "name": "icon_play",
+                "file": "icon_play.png",
+                "width": 64,
+                "height": 64
+              },
+              {
+                "name": "icon_bag",
+                "file": "icon_bag.png",
+                "width": 64,
+                "height": 64
+              },
+              {
+                "name": "icon_map",
+                "file": "icon_map.png",
+                "width": 64,
+                "height": 64
+              },
+              {
+                "name": "icon_settings",
+                "file": "icon_settings.png",
+                "width": 64,
+                "height": 64
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "slice_review": [
+      {
+        "verdict": "PASS",
+        "summary": "与设计稿一致"
+      }
+    ]
+  }
+}

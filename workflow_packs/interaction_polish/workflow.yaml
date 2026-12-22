@@ -1,0 +1,38 @@
+schema_version: 1
+id: interaction_polish
+name: 交互逻辑打磨
+template: true
+description: 操作手感与流程：走查问题、设计状态机与反馈、评审并签收方案与验证清单
+planning: {prompt_file: prompts/plan.md}
+capabilities: {produce: 交互设计与实现, review: 方案与体验审查, verify: 自动化自测}
+defaults: {timeout_sec: 1800, rework_cap: 3}
+stages:
+  - id: walkthrough
+    name: 现状走查与问题清单
+    kind: agent
+    required_capabilities: [review]
+    prompt_file: prompts/walkthrough.md
+    transitions: {PASS: design, NEED_HUMAN: __HUMAN__}
+  - id: design
+    name: 交互方案设计
+    kind: agent
+    required_capabilities: [produce]
+    prompt_file: prompts/design.md
+    rework_prompt: 这是方案返修。逐条回应评审意见，保留已认可的部分，在方案末尾附「修订记录」。
+    transitions: {PASS: design_review}
+  - id: design_review
+    name: 方案评审
+    kind: agent
+    required_capabilities: [review]
+    prompt_file: prompts/design_review.md
+    max_reworks: 3
+    transitions: {PASS: signoff, REWORK: design, NEED_HUMAN: __HUMAN__}
+  - id: signoff
+    name: 体验签收
+    files_question: 请对照走查清单检查交互方案的状态、反馈、异常恢复和测试用例，确认材料可交给程序实现。
+    kind: human_gate
+    question: 请对照走查清单检查交互方案的状态、反馈、异常恢复和测试用例，确认材料可交给程序实现。
+    transitions: {PASS: done, REWORK: design}
+  - id: done
+    name: 已完成
+    kind: terminal

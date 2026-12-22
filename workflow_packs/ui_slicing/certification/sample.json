@@ -1,0 +1,37 @@
+{
+  "title": "认证样例 · 主菜单切图",
+  "requirement": "把主菜单设计稿切成 @2x PNG：主按钮三态（九宫格）和四个入口图标。",
+  "inputs": {
+    "mockup": [
+      "inputs/mockup.png"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "BTN",
+      "title": "通用按钮三态",
+      "instruction": "设计稿左上的主按钮：常态、按下、禁用，九宫格拉伸。",
+      "metadata": {
+        "ui": {
+          "slices": 3
+        }
+      },
+      "acceptance": [
+        "三态尺寸一致，按下态略暗，禁用态去色"
+      ]
+    },
+    {
+      "id": "ICONS",
+      "title": "四个入口图标",
+      "instruction": "设计稿底部四个入口图标。",
+      "metadata": {
+        "ui": {
+          "slices": 4
+        }
+      },
+      "acceptance": [
+        "图标描边与阴影完整，四个图标同一尺寸"
+      ]
+    }
+  ]
+}

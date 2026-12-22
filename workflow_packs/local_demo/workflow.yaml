@@ -1,0 +1,33 @@
+# 每次运行在独立目录保存输入、证据和回件。这个示例只需要本地 Python。
+schema_version: 1
+id: local_demo
+name: 本地演练
+entry: prepare
+capabilities:
+  verify: 本地确定性校验
+defaults:
+  timeout_sec: 30
+  rework_cap: 2
+stages:
+  - id: prepare
+    name: 生成交付清单
+    kind: script
+    required_capabilities: [verify]
+    script: scripts/demo.py
+    transitions: {PASS: check}
+  - id: check
+    name: 核对交付清单
+    kind: script
+    required_capabilities: [verify]
+    script: scripts/demo.py
+    max_reworks: 2
+    transitions: {PASS: signoff, REWORK: prepare}
+  - id: signoff
+    name: 人工签收
+    kind: human_gate
+    question: 两份前置清单已验收。请查看本件的核对记录，确认交付。
+    skip_if: "item.metadata.needs_signoff == 'no'"
+    transitions: {PASS: done}
+  - id: done
+    name: 已交付
+    kind: terminal

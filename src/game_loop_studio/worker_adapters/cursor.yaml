@@ -1,0 +1,33 @@
+# Cursor CLI — 按官方文档编写；没有在本机安装验证。首次使用请「测试连接」。
+id: cursor
+name: Cursor CLI
+vendor: Anysphere
+status: documented
+about: Cursor 的智能体命令行（cursor-agent），用 Cursor 账号或 Cursor API Key；可选 Cursor 订阅里的多家模型。
+homepage: https://cursor.com/cli
+install: 按 Cursor 官网说明安装 Cursor CLI，再在终端运行 cursor-agent login
+default_tags: [produce, review]
+detect:
+  commands: [cursor-agent]
+run:
+  args: [-p, '{prompt_ref}', --output-format, json]
+  prompt: file
+  model: [-m, '{model}']
+  unattended: [--force]
+output:
+  format: json
+  verdict: [result]
+  error: [is_error]
+  error_text: [result]
+accounts:
+  kinds: [api_key]
+  api_key_env: CURSOR_API_KEY
+  login: [login]
+  status: [status]
+  status_ok: 'Logged in'
+  system: 使用 cursor-agent 自己保存的 Cursor 账号登录。
+  oauth: 打开 cursor-agent login，在浏览器里登录 Cursor 账号。
+  api_key: 使用 Cursor 后台创建的 API Key。
+errors:
+  quota: ['429', 'usage limit', 'rate limit']
+  auth: ['not logged in', 'unauthorized', 'Authentication required']

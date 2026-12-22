@@ -1,0 +1,59 @@
+{
+  "brief_version": 1,
+  "title": "示例 · 背包界面落地",
+  "goal": "按背包与道具详情设计稿导出 PNG、切图清单和规格说明，交给游戏项目接入。示例中的设计稿路径须替换为自己的原稿。",
+  "source": "模板示例",
+  "defaults": {
+    "metadata": {
+      "integration": {
+        "engine": "Godot 4",
+        "ui_dir": "res://ui/",
+        "preview": "运行 res://ui/preview.tscn"
+      }
+    }
+  },
+  "tasks": [
+    {
+      "id": "UI-KIT",
+      "title": "通用控件库",
+      "instruction": "按钮、页签、滚动条、面板底框。",
+      "metadata": {
+        "design": "design/ui_kit.png"
+      },
+      "acceptance": [
+        "按钮含 normal / pressed / disabled / focus 四态",
+        "面板底框为九宫格"
+      ]
+    },
+    {
+      "id": "BAG",
+      "title": "背包主界面",
+      "depends_on": [
+        "UI-KIT"
+      ],
+      "metadata": {
+        "design": "design/bag.png"
+      },
+      "acceptance": [
+        "提供 1920×1080 与 1280×720 两套布局尺寸",
+        "包含空背包图示和可容纳 99+ 的数字角标底图"
+      ],
+      "instruction": "交付背包格子、空状态和数字角标的切图，附上两种分辨率下的布局说明。"
+    },
+    {
+      "id": "ITEM-DETAIL",
+      "title": "道具详情弹窗",
+      "depends_on": [
+        "UI-KIT"
+      ],
+      "metadata": {
+        "design": "design/item_detail.png"
+      },
+      "acceptance": [
+        "包含滚动条各状态资源",
+        "提供中英文长文本的布局尺寸和溢出处理说明"
+      ],
+      "instruction": "交付弹窗、滚动条与文本框切图，注明可伸缩边距和文本区域。"
+    }
+  ]
+}

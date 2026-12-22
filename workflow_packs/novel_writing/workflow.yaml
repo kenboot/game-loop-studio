@@ -1,0 +1,104 @@
+# 小说创作：先定设定（世界观、设定、时间轴、人物），定稿后按有限视角逐章写作，再多角度打磨。
+# 一个工作项是一份设定（metadata.track: foundation）或一章正文（默认，track 省略或 chapter）。
+# 章节依赖设定项，交接时可从 upstream_items 读到设定文档。
+schema_version: 1
+id: novel_writing
+name: 小说创作
+template: true
+description: 世界观 → 设定 → 时间轴 → 人物定稿，再有限视角写作，经语言、节奏、对白多角度打磨
+planning: {prompt_file: prompts/plan.md}
+capabilities: {produce: 写作与修订, review: 审读与把关, verify: 稿件机械检查}
+defaults: {timeout_sec: 1800, rework_cap: 3}
+stages:
+  - id: foundation_draft
+    name: 设定撰写
+    kind: agent
+    required_capabilities: [produce]
+    prompt_file: prompts/foundation.md
+    skip_if: "item.metadata.track != 'foundation'"
+    rework_prompt: 这是设定的返修。只改审查意见指出的问题，保留已认可的内容，并在 changes.md 里逐条说明改了什么、为什么。
+    transitions: {PASS: foundation_check}
+  - id: foundation_check
+    name: 设定一致性审查
+    kind: agent
+    required_capabilities: [review]
+    prompt_file: prompts/foundation_review.md
+    skip_if: "item.metadata.track != 'foundation'"
+    max_reworks: 3
+    transitions: {PASS: foundation_signoff, REWORK: foundation_draft, NEED_HUMAN: __HUMAN__}
+  - id: foundation_signoff
+    name: 设定定稿
+    kind: human_gate
+    question: 请审阅这份设定。通过后，依赖它的章节才会开写；打回请写明要改的方向。
+    skip_if: "item.metadata.track != 'foundation'"
+    transitions: {PASS: chapter_draft, REWORK: foundation_draft}
+  - id: chapter_draft
+    name: 有限视角初稿
+    kind: agent
+    required_capabilities: [produce]
+    prompt_file: prompts/chapter.md
+    skip_if: "item.metadata.track == 'foundation'"
+    rework_prompt: 这是章节返修。只处理反馈列出的问题，保留已通过的情节与段落；改完在 changes.md 列出修改点。
+    transitions: {PASS: chapter_lint}
+  - id: chapter_lint
+    name: 稿件机械检查
+    kind: script
+    required_capabilities: [verify]
+    script: scripts/manuscript_check.py
+    skip_if: "item.metadata.track == 'foundation'"
+    max_reworks: 5
+    transitions: {PASS: pov_review, REWORK: chapter_draft}
+  - id: pov_review
+    name: 视角与连贯审查
+    kind: agent
+    required_capabilities: [review]
+    prompt_file: prompts/pov_review.md
+    skip_if: "item.metadata.track == 'foundation'"
+    max_reworks: 3
+    transitions: {PASS: polish_prose, REWORK: chapter_draft, NEED_HUMAN: __HUMAN__}
+  - id: polish_prose
+    name: 打磨·语言与意象
+    kind: agent
+    required_capabilities: [produce]
+    prompt_file: prompts/polish_prose.md
+    skip_if: "item.metadata.track == 'foundation'"
+    transitions: {PASS: polish_rhythm}
+  - id: polish_rhythm
+    name: 打磨·节奏与张力
+    kind: agent
+    required_capabilities: [produce]
+    prompt_file: prompts/polish_rhythm.md
+    skip_if: "item.metadata.track == 'foundation'"
+    transitions: {PASS: polish_voice}
+  - id: polish_voice
+    name: 打磨·人物声音与对白
+    kind: agent
+    required_capabilities: [produce]
+    prompt_file: prompts/polish_voice.md
+    skip_if: "item.metadata.track == 'foundation'"
+    transitions: {PASS: polish_lint}
+  - id: polish_lint
+    name: 打磨稿机械检查
+    kind: script
+    required_capabilities: [verify]
+    script: scripts/manuscript_check.py
+    skip_if: "item.metadata.track == 'foundation'"
+    max_reworks: 3
+    transitions: {PASS: multi_review, REWORK: polish_voice}
+  - id: multi_review
+    name: 多角度审读
+    kind: agent
+    required_capabilities: [review]
+    prompt_file: prompts/multi_review.md
+    skip_if: "item.metadata.track == 'foundation'"
+    max_reworks: 2
+    transitions: {PASS: final_signoff, REWORK: polish_prose, NEED_HUMAN: __HUMAN__}
+  - id: final_signoff
+    name: 章节定稿
+    kind: human_gate
+    question: 请通读本章定稿。通过即完成；打回会回到语言打磨，请写明问题。
+    skip_if: "item.metadata.track == 'foundation'"
+    transitions: {PASS: done, REWORK: polish_prose}
+  - id: done
+    name: 已完成
+    kind: terminal

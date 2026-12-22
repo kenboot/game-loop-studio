@@ -1,0 +1,52 @@
+# Claude Code — 参数已用本机 claude --help（2.1.312）核对。
+id: claude
+name: Claude Code
+vendor: Anthropic
+status: verified
+checked: "2.1.312"
+about: Anthropic 的智能体命令行，擅长制作、复核和读写代码；可用 Claude 订阅账号登录，或用 Anthropic API Key 计费。
+homepage: https://docs.anthropic.com/en/docs/claude-code
+install: 安装 Node.js 后在终端运行 npm install -g @anthropic-ai/claude-code
+default_tags: [produce, review]
+detect:
+  paths:
+    - '%APPDATA%\npm\node_modules\@anthropic-ai\claude-code\bin\claude.exe'
+    - '%USERPROFILE%\.local\bin\claude.exe'
+  commands: [claude]
+run:
+  args: [-p, --output-format, json, --no-session-persistence, --strict-mcp-config, --json-schema, '{schema_text}']   # --strict-mcp-config: no personal MCP servers
+  prompt: stdin
+  model: [--model, '{model}']
+  models: [fable, opus, sonnet]
+  effort: [--effort, '{effort}']
+  efforts: [low, medium, high, xhigh, max]
+  read_only: [--permission-mode, plan]
+  writable: [--permission-mode, acceptEdits]
+  unattended: [--permission-mode, bypassPermissions]
+  add_dir: [--add-dir, '{dir}']
+output:
+  format: json
+  verdict: [structured_output, result]
+  error: [is_error]
+  error_text: [result]
+  usage:
+    input_tokens: usage.input_tokens
+    output_tokens: usage.output_tokens
+    cached_tokens: usage.cache_read_input_tokens
+accounts:
+  kinds: [oauth, api_key]
+  home_var: CLAUDE_CONFIG_DIR
+  api_key_env: ANTHROPIC_API_KEY
+  login: [auth, login]
+  login_steps:
+    - 浏览器会打开 Claude 登录页，用要使用的账号登录
+    - 看到登录成功后关闭这个窗口
+    - 回到工作台点「测试连接」
+  status: [auth, status]
+  status_ok: '"loggedIn"\s*:\s*true'
+  system: 与在终端直接运行 claude 相同，使用 %USERPROFILE%\.claude 里的登录。
+  oauth: 新账号有自己的配置文件夹（CLAUDE_CONFIG_DIR），用 Claude 订阅账号在浏览器里登录；多个账号可以并存，分给不同工人。
+  api_key: 使用 Anthropic API Key（console.anthropic.com 创建），按 API 用量计费，是独立的额度池。
+errors:
+  quota: ['usage limit', 'rate_limit_error', 'overloaded_error', 'limit reached']
+  auth: ['Invalid API key', 'Please run /login', 'OAuth token has expired', 'authentication_error', 'Not logged in']

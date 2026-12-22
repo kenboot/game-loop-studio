@@ -1,0 +1,30 @@
+# Gemini CLI — 按官方文档编写；没有在本机安装验证。首次使用请在「账号与连接」点「测试连接」。
+id: gemini
+name: Gemini CLI
+vendor: Google
+status: documented
+about: Google 的开源智能体命令行；可用 Google 账号登录，或用 Gemini API Key 计费。
+homepage: https://github.com/google-gemini/gemini-cli
+install: 安装 Node.js 后在终端运行 npm install -g @google/gemini-cli，再运行一次 gemini 完成登录
+default_tags: [produce, review]
+detect:
+  commands: [gemini]
+run:
+  args: [--output-format, json]
+  prompt: stdin
+  model: [-m, '{model}']
+  read_only: [--approval-mode, default]
+  writable: [--approval-mode, auto_edit]
+  unattended: [--yolo]
+output:
+  format: json
+  verdict: [response]
+  error_text: [error.message]
+accounts:
+  kinds: [api_key]
+  api_key_env: GEMINI_API_KEY
+  system: 与在终端直接运行 gemini 相同，使用它保存的 Google 登录；第一次需要在终端运行 gemini 完成登录。
+  api_key: 使用 Gemini API Key（Google AI Studio 创建），按 API 用量计费，是独立的额度池。
+errors:
+  quota: ['RESOURCE_EXHAUSTED', 'Quota exceeded', '429']
+  auth: ['API key not valid', 'Please set an Auth method', 'login required']

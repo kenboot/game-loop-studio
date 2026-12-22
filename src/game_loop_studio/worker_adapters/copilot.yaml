@@ -1,0 +1,29 @@
+# GitHub Copilot CLI — 按官方文档编写；没有在本机安装验证。首次使用请「测试连接」。
+# 注意：VS Code 自带的 copilot-shim 只是安装提示程序，不是 Copilot CLI，检测时排除。
+id: copilot
+name: GitHub Copilot CLI
+vendor: GitHub
+status: documented
+about: GitHub Copilot 的智能体命令行，用有 Copilot 订阅的 GitHub 账号；可选订阅里的多家模型。
+homepage: https://docs.github.com/copilot/how-tos/copilot-cli
+install: 安装 Node.js 后在终端运行 npm install -g @github/copilot，再运行一次 copilot 并输入 /login 登录
+default_tags: [produce, review]
+detect:
+  paths: ['%APPDATA%\npm\copilot.cmd']
+  commands: [copilot]
+  exclude: [copilot-shim]
+run:
+  args: [-p, '{prompt_ref}']
+  prompt: file
+  model: [--model, '{model}']
+  writable: [--allow-all-tools]
+output:
+  format: text
+accounts:
+  kinds: [api_key]
+  api_key_env: GH_TOKEN
+  system: 使用 copilot 自己保存的 GitHub 登录（在 copilot 里输入 /login）。
+  api_key: 使用带「Copilot Requests」权限的 GitHub 细粒度令牌。
+errors:
+  quota: ['429', 'rate limit', 'quota']
+  auth: ['not logged in', 'unauthorized', '/login']

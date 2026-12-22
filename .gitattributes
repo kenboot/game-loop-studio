@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.png binary
+*.jpg binary
+*.wav binary
+*.ico binary
+# Keep upstream notices verbatim, including their whitespace.
+licenses/*.txt -whitespace

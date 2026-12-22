@@ -1,0 +1,47 @@
+# 数值体验优化：目标体验定义 → 数值建模 → 模拟验证（零额度）→ 体验评估 → 策划签收。
+# 建模阶段产出 curve.json，模拟脚本按 targets.json 检查节奏、跳变与总时长。
+schema_version: 1
+id: numeric_tuning
+name: 数值体验优化
+template: true
+description: 成长、经济与难度曲线：定义目标体验、建模、零额度模拟验证节奏与跳变、体验评估、数值表交付与签收
+planning: {prompt_file: prompts/plan.md}
+capabilities: {produce: 数值设计与落表, review: 体验评估, verify: 数值模拟}
+defaults: {timeout_sec: 1800, rework_cap: 3}
+stages:
+  - id: experience_target
+    name: 目标体验定义
+    kind: agent
+    required_capabilities: [produce]
+    prompt_file: prompts/experience_target.md
+    transitions: {PASS: model_tables, NEED_HUMAN: __HUMAN__}
+  - id: model_tables
+    name: 数值建模
+    kind: agent
+    required_capabilities: [produce]
+    prompt_file: prompts/model_tables.md
+    rework_prompt: 这是数值返修。只调整模拟报告或评估指出超标的区段，其余区段保持不变；在 changes.md 列出每个调整的前后值与原因。
+    transitions: {PASS: simulate}
+  - id: simulate
+    name: 模拟验证
+    kind: script
+    required_capabilities: [verify]
+    script: scripts/simulate.py
+    max_reworks: 5
+    transitions: {PASS: experience_review, REWORK: model_tables}
+  - id: experience_review
+    name: 体验评估
+    kind: agent
+    required_capabilities: [review]
+    prompt_file: prompts/experience_review.md
+    max_reworks: 3
+    transitions: {PASS: designer_signoff, REWORK: model_tables, NEED_HUMAN: __HUMAN__}
+  - id: designer_signoff
+    name: 策划签收
+    files_question: 请对照数值目标核对导出的表格、模型假设和模拟报告。打回请注明等级区段和期望体验。
+    kind: human_gate
+    question: 请对照数值目标核对导出的表格、模型假设和模拟报告。打回请注明等级区段和期望体验。
+    transitions: {PASS: done, REWORK: model_tables}
+  - id: done
+    name: 已完成
+    kind: terminal

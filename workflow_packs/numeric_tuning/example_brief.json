@@ -1,0 +1,74 @@
+{
+  "brief_version": 1,
+  "title": "示例 · 前期成长节奏",
+  "goal": "前 30 级成长节奏：新手期爽快，中期平稳，不出现突然变肝的等级",
+  "source": "模板示例",
+  "tasks": [
+    {
+      "id": "LEVEL-CURVE",
+      "title": "角色等级经验曲线",
+      "metadata": {
+        "targets": {
+          "total_hours": [
+            3,
+            5
+          ],
+          "max_step_ratio": 1.35,
+          "bands": [
+            {
+              "from": 1,
+              "to": 10,
+              "minutes": [
+                1,
+                4
+              ],
+              "check_each": true
+            },
+            {
+              "from": 11,
+              "to": 30,
+              "minutes": [
+                5,
+                15
+              ],
+              "check_each": true
+            }
+          ]
+        }
+      },
+      "acceptance": [
+        "1–10 级每级 1–4 分钟",
+        "11–30 级每级 5–15 分钟",
+        "相邻两级耗时比不超过 1.35",
+        "前 30 级总时长 3–5 小时"
+      ],
+      "instruction": "从空表开始，设计前 30 级的升级需求与每分钟经验获取率，交付可导入的 CSV 和模拟报告。"
+    },
+    {
+      "id": "GOLD-ECON",
+      "title": "金币产出与消耗",
+      "depends_on": [
+        "LEVEL-CURVE"
+      ],
+      "instruction": "金币产出随等级增长，强化消耗不让玩家在 20 级前出现长时间存不起钱。",
+      "acceptance": [
+        "任一等级存够下一次核心强化不超过 20 分钟"
+      ],
+      "metadata": {
+        "targets": {
+          "bands": [
+            {
+              "from": 1,
+              "to": 20,
+              "minutes": [
+                1,
+                20
+              ],
+              "check_each": true
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

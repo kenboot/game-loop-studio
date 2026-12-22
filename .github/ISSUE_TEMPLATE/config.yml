@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 安装、升级和自检
+    url: https://github.com/kenboot/game-loop-studio/blob/main/docs/install.md
+    about: 先查下载文件、环境与数据迁移
+  - name: 任务不动、工人报错或文件找不到
+    url: https://github.com/kenboot/game-loop-studio/blob/main/src/game_loop_studio/guide/12-troubleshooting.md
+    about: 按症状定位常见问题

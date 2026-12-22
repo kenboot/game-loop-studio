@@ -1,0 +1,34 @@
+schema_version: 1
+id: quest_dialogue
+name: 任务与分支对话
+template: true
+description: 交付可导入的对话节点与逐路线试读记录，检查无效跳转、孤立节点和无法结束的分支。
+planning: {prompt_file: prompts/plan.md}
+capabilities: {produce: 编写任务与对话树, verify: 分支可达性检查, review: 逐路线试读}
+stages:
+  - id: produce
+    name: 编写任务与对话树
+    kind: agent
+    required_capabilities: [produce]
+    prompt_file: prompts/produce.md
+    transitions: {PASS: check, NEED_HUMAN: __HUMAN__}
+  - id: check
+    name: 分支可达性检查
+    kind: script
+    required_capabilities: [verify]
+    script: scripts/check.py
+    transitions: {PASS: review, REWORK: produce, NEED_HUMAN: __HUMAN__}
+  - id: review
+    name: 逐路线试读
+    kind: agent
+    required_capabilities: [review]
+    prompt_file: prompts/review.md
+    transitions: {PASS: signoff, REWORK: produce, NEED_HUMAN: __HUMAN__}
+  - id: signoff
+    name: 叙事策划签收
+    kind: human_gate
+    question: 请按试读记录分别走完主要选择。角色口吻、选择代价和结局反馈都符合设定吗？打回时注明节点 ID。
+    transitions: {PASS: done, REWORK: produce}
+  - id: done
+    name: 已完成
+    kind: terminal

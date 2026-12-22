@@ -1,0 +1,21 @@
+name: 使用问题或改进建议
+description: 说明想完成的工作和目前卡在哪一步
+body:
+  - type: markdown
+    attributes:
+      value: |
+        可以先按 F1 查看当前页面的帮助。请用虚构例子描述场景，避免粘贴项目内容、账号、密钥和真实文件路径。
+  - type: textarea
+    id: goal
+    attributes:
+      label: 你想完成什么工作
+      description: 哪一类模板、哪一步，希望得到什么交付物
+    validations:
+      required: true
+  - type: textarea
+    id: attempts
+    attributes:
+      label: 当前结果与希望改进的地方
+      description: 请附上工作台版本和已尝试的操作
+    validations:
+      required: true

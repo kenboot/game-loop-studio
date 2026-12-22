@@ -1,0 +1,68 @@
+# UI 切图落地：切图清单 → 切图导出 → 切图规格校验（零额度）→ 与设计稿对照 → 完成。
+# 类型化模板：设计稿交进项目库（inputs），每项的规格按 fields 填齐才能开工，交付按 deliverables 写进库内交付目录。
+# 规格写在工作项 metadata.ui；没写的从工作室档案（ui.*）或默认值取。
+schema_version: 1
+id: ui_slicing
+name: UI 切图落地
+template: true
+customer_template: true
+description: 界面设计稿切图：切图清单、按倍率导出 PNG 与九宫格边距、尺寸/透明通道/命名/体积校验、与设计稿对照复核
+planning: {prompt_file: prompts/plan.md}
+capabilities: {produce: 切图与导出, review: 与设计稿对照复核, verify: 切图规格校验}
+defaults: {timeout_sec: 1800, rework_cap: 3}
+inputs:
+  - {id: mockup, label: 界面设计稿, kinds: [.png, .jpg, .jpeg, .psd, .fig, .sketch], required: true, many: true}
+  - {id: docs, label: 标注与说明, kinds: [.md, .txt, .pdf, .png, .jpg], many: true}
+fields:
+  - {id: ui.scale, label: 导出倍率, type: choice, choices: [1, 2, 3], profile: ui.scale, default: 2}
+  - {id: ui.slices, label: 切图数量, type: integer, required: true}
+  - {id: ui.max_kb, label: 单张体积上限（KB）, type: integer, profile: ui.max_kb, default: 256}
+  - {id: ui.alpha, label: 需要透明通道, type: boolean, profile: ui.alpha, default: true}
+  - {id: ui.power_of_two, label: 尺寸须为 2 的幂, type: boolean, profile: ui.power_of_two, default: false}
+  - {id: ui.name_pattern, label: 文件命名规则, type: text, profile: ui.name_pattern, default: "[a-z][a-z0-9_]*\\.png"}
+deliverables:
+  - {id: slices, label: 切图 PNG, pattern: "*.png", required: true}
+  - {id: manifest, label: 切图清单, pattern: slices.json, required: true}
+# 每件的验收标准必须覆盖这三类；规格一类按字段生成，与切图校验用的是同一组数字。
+acceptance:
+  - {id: spec, label: 规格, template: "共 {ui.slices} 张 PNG，@{ui.scale}x 导出，单张不超过 {ui.max_kb} KB，透明通道：{ui.alpha}，尺寸为 2 的幂：{ui.power_of_two}"}
+  - {id: fidelity, label: 与设计稿一致, hint: 每张切图与设计稿对应区域的内容、颜色、圆角和阴影一致，没有多切或漏切, template: "每张切图与设计稿对应区域的内容、颜色、圆角和阴影一致，没有多切、漏切或被裁掉的边缘"}
+  - {id: usage, label: 可直接使用, hint: 写出这一件在界面里怎么用：哪些需要九宫格拉伸、哪些是图标、状态（常态/按下/禁用）是否齐全}
+stages:
+  - id: slice_plan
+    name: 切图清单
+    kind: agent
+    required_capabilities: [produce]
+    prompt_file: prompts/slice_plan.md
+    transitions: {PASS: slice_produce, NEED_HUMAN: __HUMAN__}
+  - id: slice_produce
+    name: 切图导出
+    kind: agent
+    required_capabilities: [produce]
+    prompt_file: prompts/slice_produce.md
+    unattended_tools: true
+    rework_prompt: 这是切图返修。只处理校验或复核列出的问题，保留已认可的切图；重新导出受影响的 PNG 并同步更新 slices.json。
+    transitions: {PASS: slice_check}
+  - id: slice_check
+    name: 切图规格校验
+    kind: script
+    required_capabilities: [verify]
+    script: scripts/slice_check.py
+    max_reworks: 5
+    transitions: {PASS: slice_review, REWORK: slice_produce}
+  - id: slice_review
+    name: 与设计稿对照
+    kind: agent
+    required_capabilities: [review]
+    prompt_file: prompts/slice_review.md
+    max_reworks: 3
+    transitions: {PASS: ui_signoff, REWORK: slice_produce, NEED_HUMAN: __HUMAN__}
+  - id: ui_signoff
+    name: 界面签收
+    files_question: 请打开交付的切图和 slices.json，确认与设计稿一致、九宫格边距正确。打回请注明文件名和问题。
+    kind: human_gate
+    question: 请打开交付的切图和 slices.json，确认与设计稿一致、九宫格边距正确。打回请注明文件名和问题。
+    transitions: {PASS: done, REWORK: slice_produce}
+  - id: done
+    name: 已完成
+    kind: terminal

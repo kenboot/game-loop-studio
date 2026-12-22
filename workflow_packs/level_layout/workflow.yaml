@@ -1,0 +1,34 @@
+schema_version: 1
+id: level_layout
+name: 关卡布局与动线
+template: true
+description: 制作二维四向通行灰盒，检查入口到出口和必经目标的可达性，交付布局与走图记录。
+planning: {prompt_file: prompts/plan.md}
+capabilities: {produce: 绘制关卡灰盒, verify: 连通性检查, review: 动线与节奏走查}
+stages:
+  - id: produce
+    name: 绘制关卡灰盒
+    kind: agent
+    required_capabilities: [produce]
+    prompt_file: prompts/produce.md
+    transitions: {PASS: check, NEED_HUMAN: __HUMAN__}
+  - id: check
+    name: 连通性检查
+    kind: script
+    required_capabilities: [verify]
+    script: scripts/check.py
+    transitions: {PASS: review, REWORK: produce, NEED_HUMAN: __HUMAN__}
+  - id: review
+    name: 动线与节奏走查
+    kind: agent
+    required_capabilities: [review]
+    prompt_file: prompts/review.md
+    transitions: {PASS: signoff, REWORK: produce, NEED_HUMAN: __HUMAN__}
+  - id: signoff
+    name: 关卡策划签收
+    kind: human_gate
+    question: 请打开布局，按走图记录走一遍。目标是否容易辨认，绕路是否有意义？打回时注明格子位置。
+    transitions: {PASS: done, REWORK: produce}
+  - id: done
+    name: 已完成
+    kind: terminal
