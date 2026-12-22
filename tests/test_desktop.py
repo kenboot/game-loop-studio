@@ -170,7 +170,16 @@ class DesktopTest(unittest.TestCase):
                     if stopped and stopped[0]=="0":
                         with exclusive(home/"daemon.lock") as released:
                             if released:
-                                break
+                                # The detached interpreter releases its database lock just
+                                # before exit. Windows can still hold redirected stderr/stdout
+                                # for a moment. Require the test log to be movable as well.
+                                try:
+                                    (home / "daemon.log").rename(home / "stopped.log")
+                                except PermissionError as exc:
+                                    if getattr(exc, "winerror", None) != 32:
+                                        raise
+                                else:
+                                    break
                     time.sleep(0.1)
                 else:
                     self.fail("关窗后调度未安全停止")
