@@ -16,11 +16,18 @@ from pathlib import Path
 from .delivery_access import inspect_path
 from .workflow import entry
 
-# A filename extension ends a file reference, including filenames written in Chinese.
-# Keep the original directory rule for prose such as "F:/input/中的文件".
-ABSOLUTE = re.compile(r"[A-Za-z]:[\\/](?:(?:[^\s，。；;、,\"'“”‘’（）()<>|*?:]| )+?\.[A-Za-z][A-Za-z0-9]{0,9}"
-                      r"(?=$|[\s，。；;、,\"'“”‘’（）()<>）\]】]|[\u4e00-\u9fff])"
-                      r"|(?:[^\s，。；;、,\"'“”‘’（）()<>|*?\u3000-\u303f\u4e00-\u9fff\uff00-\uffef]| (?=[A-Za-z0-9]))+)")
+# A quoted path has an explicit delimiter. In prose, allow mixed-language
+# directory names (including spaces) before a slash. An isolated space
+# followed by Chinese after the final component generally starts the sentence.
+_DRIVE = r"(?<![A-Za-z0-9_])[A-Za-z]:[\\/]"
+_QUOTED = (r"(?<=[`\"'“‘])" + _DRIVE
+           + r"[^`\"'”’\n\r\t<>|*?:]+(?=[`\"'”’])")
+_FILE_REF = (r"[^\r\n\t，。；;、,`\"'“”‘’（）()<>|*?:]+?\.[A-Za-z][A-Za-z0-9]{0,9}"
+             r"(?=$|[\s，。；;、,`\"'“”‘’（）()<>\]】]|[\u4e00-\u9fff])")
+_PART = r"[^\s\\/，。；;、,`\"'“”‘’（）()<>|*?:：\]】]+"
+_DIR_REF = (rf"(?:{_PART}(?: +{_PART})*[\\/])*"
+            rf"(?:(?!中的|下的|里的|内的){_PART}(?: +(?=[A-Za-z0-9]){_PART})*)?")
+ABSOLUTE = re.compile(rf"{_QUOTED}|{_DRIVE}(?:{_FILE_REF}|{_DIR_REF})")
 RELATIVE = re.compile(r"(?<![\w:/\\.])[A-Za-z0-9_\-]+(?:/[A-Za-z0-9_\-.]+)+")
 # 「F:/…/SAMPLE 下已补齐的 SAMPLE-A_外包需求单.md」: a folder, a few Chinese words, then a file in that folder.
 NAME = r"[^\s/\\，。；;、,\"'“”‘’（）()<>|*?:]+\.[A-Za-z][A-Za-z0-9]{0,9}"

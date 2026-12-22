@@ -237,6 +237,26 @@ class ReviewWorkbenchTest(unittest.TestCase):
         self.assertIn("确认正式报价为 1 元", self.signoff.read_text("utf-8"))
         self.assertTrue(scheduler.dependencies_ready(self.db, self.next_item))
 
+    def test_revision_path_alias_does_not_look_like_a_new_edit(self):
+        source = str(self.quote.resolve())
+        first = review_materials.MaterialTable(self.quote)
+        first.edit("报价", 1, 1, "2")
+        v1 = Path(review_materials.save(self.db, self.iid, self.decision, [first])[source])
+        # Equivalent database spelling from a previous session, without requiring 8.3 support on the test disk.
+        alias = v1.parent / ".." / v1.parent.name / v1.name
+        self.assertNotEqual(alias, v1)
+        self.assertEqual(alias.resolve(strict=True), v1)
+        self.db.execute("UPDATE decision_materials SET path=? WHERE decision=? AND source=?",
+                        (str(alias), self.decision, source))
+        second = review_materials.MaterialTable(self.quote, alias)
+        second.edit("报价", 1, 1, "3")
+        v2 = Path(review_materials.save(self.db, self.iid, self.decision, [second])[source])
+        self.assertNotEqual(v1, v2)
+        self.assertEqual(review_materials.MaterialTable(self.quote, v2).value("报价", 1, 1), "3")
+        first.edit("报价", 1, 1, "4")
+        with self.assertRaisesRegex(ValueError, "更新的补录"):
+            review_materials.save(self.db, self.iid, self.decision, [first])
+
     def test_done_item_archive_shows_accepted_snapshot_versions_and_signed_decision(self):
         from PySide6.QtCore import Qt
         from game_loop_studio.review_archive import ArchiveDialog

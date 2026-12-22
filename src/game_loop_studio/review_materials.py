@@ -172,9 +172,12 @@ def save(db, item, decision, tables=(), additions=()):
             for source, (revision, write) in changed.items():
                 name = Path(source).name
                 saved = current.get(source)
-                if saved != revision and (not saved or not revision or Path(saved) != Path(revision)):
+                # SQLite can keep a Windows 8.3 directory alias from an old session, while
+                # MaterialTable opens the long name. Only a genuinely different revision conflicts.
+                if saved != revision and (not saved or not revision or
+                                          Path(saved).resolve() != Path(revision).resolve()):
                     raise ValueError(f"{name} 有更新的补录，请重新打开材料")
-                folder = data_dir(db) / "review-materials" / str(item) / str(decision) / uuid4().hex
+                folder = data_dir(db).resolve() / "review-materials" / str(item) / str(decision) / uuid4().hex
                 folder.mkdir(parents=True)
                 target = folder / name
                 made.append(target)

@@ -27,6 +27,20 @@ class Base(unittest.TestCase):
 
 
 class InputsTest(Base):
+    def test_mixed_language_directories_with_spaces_and_trailing_prose(self):
+        root = self.root / "新用户 环境" / "素材 Folder"
+        directory = (root / "输入包").as_posix() + "/"
+        text = f"期望路径 {directory} 目录不存在，请先补充。"
+        self.assertEqual(inputs.missing_in_text(text, {}), [directory])
+        Path(directory).mkdir(parents=True)
+        self.assertEqual(inputs.missing_in_text(text, {}), [])
+        self.assertEqual(inputs.referenced({"instruction": f"已找到 {directory} 但清单待补。"}), [directory])
+        self.assertEqual(inputs.referenced({"instruction": "按 F:/input/中的文件核对。"}), ["F:/input/"])
+        self.assertEqual(inputs.referenced({"instruction": "请查 https://example.invalid/docs/。"}), [])
+        self.assertEqual(inputs.referenced({"instruction": r"请读 “D:\美术 部门\资源(新)\角色 A” 后复核。"}),
+                         ["D:/美术 部门/资源(新)/角色 A"])
+        self.assertEqual(inputs.delivery_of({"instruction": f"输出到 `{directory}第一 批`。"}), directory + "第一 批")
+
     def test_chinese_filenames_in_instructions(self):
         order = "F:/Program Files/Example Assets/输入/SAMPLE-A_外包需求单.md"
         glb = "F:/Program Files/Example Assets/交付/角色.glb"

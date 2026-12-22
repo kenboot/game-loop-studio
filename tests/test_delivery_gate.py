@@ -59,7 +59,7 @@ class DeliveryGateTest(unittest.TestCase):
         handoff.write_text("restored baseline","utf-8")
         self.assertTrue(all(scheduler.dependencies_ready(self.db,c) for c in children))
         actual = self.claim(children[1])["item"]["upstream_items"]["SAMPLE"]
-        self.assertEqual([Path(p) for p in actual["delivery_files"]],[handoff])
+        self.assertEqual([Path(p) for p in actual["delivery_files"]],[handoff.resolve()])
         self.assertEqual(actual["gate_approval"]["notes"],"采用此版")
 
     def test_missing_named_output_is_reworked_without_holding_an_earlier_milestone(self):
@@ -95,7 +95,8 @@ class DeliveryGateTest(unittest.TestCase):
         item_control.control(self.db,parent,"approve")
         self.assertEqual(self.db.execute("SELECT status FROM work_items WHERE id=?",(child,)).fetchone()[0],"QUEUED")
         job = self.claim(child)
-        self.assertEqual(list(map(Path,job["item"]["upstream_items"]["SAMPLE"]["delivery_files"])),files)
+        self.assertEqual(list(map(Path,job["item"]["upstream_items"]["SAMPLE"]["delivery_files"])),
+                         [file.resolve() for file in files])
         incoming = "请提供 SAMPLE 的签收文件"
         self.assertIn("scale.md",scheduler.referenced_delivery(job["item"],incoming))
         self.assertFalse(scheduler.referenced_delivery(job["item"],"请提供其他组的签收文件"))
